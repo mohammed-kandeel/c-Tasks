@@ -72,12 +72,12 @@ public class MemberController : Controller
     [AutoValidateAntiforgeryToken]
     public async Task<IActionResult> Edit([FromRoute] int id, UpdateMemberViewModel model, CancellationToken ct)
     {
-        if(!ModelState.IsValid)
+        if (!ModelState.IsValid)
             return View(model);
 
         var result = await _memberService.UpdateDetailsMemberAsync(id, model, ct);
 
-        if(!result)
+        if (!result)
         {
             ModelState.AddModelError("", "Member details can not be updated");
             return View(model);
@@ -88,4 +88,31 @@ public class MemberController : Controller
     }
     #endregion
 
+    #region Delete
+    [HttpGet]
+    public async Task<IActionResult> Delete(int id, CancellationToken ct)
+    {
+        var member = await _memberService.GetMemberDetailsAsync(id, ct);
+        if (member is null)
+        {
+            TempData["ErrorMessage"] = "Member not found";
+            return RedirectToAction(nameof(Index));
+        }
+        return View(member);
+    }
+
+    [HttpPost]
+    [ActionName("Delete")]
+    [AutoValidateAntiforgeryToken]
+    public async Task<IActionResult> DeleteConfirmed([FromRoute] int id, CancellationToken ct)
+    {
+        var result = await _memberService.RemoveMemberAsync(id, ct);
+        if (result)
+            TempData["SuccessMessage"] = "Member deleted successfully";
+        else
+            TempData["ErrorMessage"] = "Member can not be deleted. Either the member does not exist or the member has an active/upcoming membership.";
+        return RedirectToAction(nameof(Index));
+
+    }
+    #endregion
 }

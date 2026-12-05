@@ -10,14 +10,14 @@ public class MemberService : IMemberService
     //fields
     private readonly IMemberRepository _memberRepository;
     private readonly IMapper _mapper;
-
+    private readonly IMemberShipRepositiory _memberShipRepositiory;
     //ctor
-    public MemberService(IMemberRepository memberRepository, IMapper mapper)
+    public MemberService(IMemberRepository memberRepository, IMapper mapper, IMemberShipRepositiory memberShipRepositiory)
     {
         _memberRepository = memberRepository;
         _mapper = mapper;
+        _memberShipRepositiory = memberShipRepositiory;
     }
-
     //meths
     public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
     {
@@ -98,5 +98,16 @@ public class MemberService : IMemberService
         //_mapper.Map<Member>(model);
 
         return await _memberRepository.UpdateAsync(ct) > 0;
+    }
+    public async Task<bool> RemoveMemberAsync(int memberId, CancellationToken ct = default)
+    {
+        var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberId, ct: ct);
+        if (member is null)
+            return false;
+
+        if (await _memberShipRepositiory.AnyAcync(m => m.Id == memberId && m.EndDate > DateTime.Now, ct))
+            return false;
+
+        return await _memberRepository.DeleteAsync(member, ct) > 0;
     }
 }

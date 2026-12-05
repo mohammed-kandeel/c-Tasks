@@ -69,4 +69,9 @@ public class MemberRepository : IMemberRepository
         }
     }
 
+    public Task<int> DeleteAsync(Member member, CancellationToken ct = default)
+    {
+        _dbContext.Members.Remove(member);
+        return SaveAsync(ct);
+    }
 }
