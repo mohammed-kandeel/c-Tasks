@@ -2,6 +2,7 @@
 using GymManagement.Entities;
 using GymManagement.ViewModels.Member;
 using GymManagement.ViewModels.Plan;
+using System.Reflection;
 namespace GymManagement.Profiles;
 
 public class MappingProfile : Profile
@@ -75,6 +76,28 @@ public class MappingProfile : Profile
                 Street = src.Street,
                 BuildingNumber = src.BuildingNumber
             }));
+
+        CreateMap<Member, UpdateMemberViewModel>()
+            .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City))
+            .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street))
+            .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber));
+
+          
+        //Member.Address.City [destination has complex / nested properties]
+        CreateMap<UpdateMemberViewModel, Member>()
+            .ForMember(dest => dest.Name, opt => opt.Ignore())
+            .AfterMap((src, dest) =>
+            {
+                dest.Address.City = src.City;
+                dest.Address.Street = src.Street;
+                dest.Address.BuildingNumber = src.BuildingNumber;
+                dest.UpdatedAt = DateTime.Now;
+            });
+
+        //CreateMap<UpdateMemberViewModel, Member>()
+        //    .ForMember(dest => dest.Name, opt => opt.Ignore())
+        //    .ForPath(dest => dest.Address.City, opt => opt.MapFrom(src => src.City))
+        //    .ForPath(dest => dest.Address.Street, opt => opt.MapFrom(src => src.Street));
     }
     private void MapPlan()
     {

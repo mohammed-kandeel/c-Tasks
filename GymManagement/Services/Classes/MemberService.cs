@@ -7,14 +7,18 @@ namespace GymManagement.Services.Classes;
 
 public class MemberService : IMemberService
 {
+    //fields
     private readonly IMemberRepository _memberRepository;
     private readonly IMapper _mapper;
+
+    //ctor
     public MemberService(IMemberRepository memberRepository, IMapper mapper)
     {
         _memberRepository = memberRepository;
         _mapper = mapper;
     }
 
+    //meths
     public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
     {
         var isOldEnough = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.UtcNow).AddYears(-16);
@@ -28,7 +32,6 @@ public class MemberService : IMemberService
         var member = _mapper.Map<Member>(model);
         return await _memberRepository.AddAsync(member, ct) > 0;
     }
-
     public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
     {
         var members = await _memberRepository.GetAllMembersAsync(ct);
@@ -72,5 +75,28 @@ public class MemberService : IMemberService
         //    MembershipStartDate = membership?.StartDate.ToString("dd/MM/yyyy") , 
         //    MembershipEndDate = membership?.EndDate.ToString("dd/MM/yyyy") 
         //};
+    }
+    public async Task<UpdateMemberViewModel?> GetMemberToUpdateAsync(int memberId, CancellationToken ct = default)
+    {
+        var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberId, ct: ct);
+        return member is null ? null : _mapper.Map<UpdateMemberViewModel>(member);
+    }
+    public async Task<bool> UpdateDetailsMemberAsync(int memberId, UpdateMemberViewModel model, CancellationToken ct = default)
+    {
+        var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberId, ct: ct);
+        if (member is null)
+            return false;
+
+        if (await _memberRepository.AnyAsync(m => m.Id != memberId && (m.Phone == model.Phone || m.Email == model.Email), ct))
+            return false;
+
+        //Map the new values from the vm into the existing member entity [Tracked entity]
+        //_mapper.Map<UpdateMemberViewModel, Member>(model, member);
+        _mapper.Map(model, member);
+
+        //Create a new Member obj and map the vm data inside it
+        //_mapper.Map<Member>(model);
+
+        return await _memberRepository.UpdateAsync(ct) > 0;
     }
 }

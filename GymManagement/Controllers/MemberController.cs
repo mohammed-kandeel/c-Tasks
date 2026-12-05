@@ -55,4 +55,37 @@ public class MemberController : Controller
     }
     #endregion
 
+    #region Edit
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id, CancellationToken ct)
+    {
+        var member = await _memberService.GetMemberToUpdateAsync(id, ct);
+        if (member is null)
+        {
+            TempData["ErrorMessage"] = "Member not found";
+            return RedirectToAction(nameof(Index));
+        }
+        return View(member);
+    }
+
+    [HttpPost]
+    [AutoValidateAntiforgeryToken]
+    public async Task<IActionResult> Edit([FromRoute] int id, UpdateMemberViewModel model, CancellationToken ct)
+    {
+        if(!ModelState.IsValid)
+            return View(model);
+
+        var result = await _memberService.UpdateDetailsMemberAsync(id, model, ct);
+
+        if(!result)
+        {
+            ModelState.AddModelError("", "Member details can not be updated");
+            return View(model);
+        }
+
+        TempData["SuccessMessage"] = "Member details updated successfully";
+        return RedirectToAction(nameof(Index));
+    }
+    #endregion
+
 }

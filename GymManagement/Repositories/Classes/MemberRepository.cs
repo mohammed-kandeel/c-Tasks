@@ -44,7 +44,18 @@ public class MemberRepository : IMemberRepository
         await _dbContext.Members.AddAsync(entity, ct);
         return await SaveAsync(ct);
     }
+    public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
+    {
+        return tracking ?
+            await _dbContext.Members.AsNoTracking().FirstOrDefaultAsync(predicate, ct) :
+            await _dbContext.Members.FirstOrDefaultAsync(predicate, ct);
 
+
+    }
+    public async Task<int> UpdateAsync(CancellationToken ct = default)
+    {
+        return await SaveAsync(ct);
+    }
     private async Task<int> SaveAsync(CancellationToken ct)
     {
         try
@@ -57,4 +68,5 @@ public class MemberRepository : IMemberRepository
             return 0;
         }
     }
+
 }
