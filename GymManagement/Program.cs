@@ -1,6 +1,9 @@
 using GymManagement.Context;
+using GymManagement.Profiles;
 using GymManagement.Repositories.Classes;
 using GymManagement.Repositories.Interfaces;
+using GymManagement.Services.Classes;
+using GymManagement.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 namespace GymManagement;
 
@@ -25,6 +28,20 @@ public class Program
         // 
         builder.Services.AddScoped<IplanRepositiory, planRepositiory>();
         builder.Services.AddScoped<IMemberShipRepositiory, MemberShipRepositiory>();
+        builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+        builder.Services.AddScoped<IPlanService, PlanService>(); 
+        builder.Services.AddScoped<IMemberService, MemberService>();
+
+        //default life time => Transient
+        //builder.Services.AddAutoMapper(mapper=>mapper.AddProfile(new MappingProfile()));
+        //builder.Services.AddAutoMapper(cfg=> { }, typeof(Program).Assembly); 
+        //builder.Services.AddAutoMapper(cfg=> { }, [typeof(MappingProfile).Assembly],serviceLifetime: ServiceLifetime.Scoped);
+        //builder.Services.AddAutoMapper(mapper=>mapper.AddProfiles([new MappingProfile()]));
+        builder.Services.AddAutoMapper(mapper =>
+        {
+            mapper.AddProfile(new MappingProfile());
+
+        });
 
         //builder.Services.AddSingleton<IplanRepositiory, planRepositiory>();
 
@@ -51,8 +68,6 @@ public class Program
          - Scoped -> Scoped
          - Scoped -> allowed -> Singelton
          */
-
-
 
         var app = builder.Build();
 

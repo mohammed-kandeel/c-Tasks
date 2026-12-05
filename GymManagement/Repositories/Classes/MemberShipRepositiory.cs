@@ -13,8 +13,8 @@ public class MemberShipRepositiory /*(GymDbContext _dbContext)  */ : IMemberShip
     {
         _dbContext = dbContext;
     }
-    
-    public async Task<bool> AnyAcync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct)
+
+    public async Task<bool> AnyAcync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default)
     {
         return await _dbContext.MemberShips.AnyAsync(predicate, ct);
     }

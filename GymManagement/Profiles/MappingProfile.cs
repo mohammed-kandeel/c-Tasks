@@ -1,0 +1,87 @@
+﻿using AutoMapper;
+using GymManagement.Entities;
+using GymManagement.ViewModels.Member;
+using GymManagement.ViewModels.Plan;
+namespace GymManagement.Profiles;
+
+public class MappingProfile : Profile
+{
+    public MappingProfile()
+    {
+        MapPlan();
+        MapMember();
+    }
+
+    private void MapMember()
+    {
+        #region Info
+
+        //Automapperï maps properties with matching names automatically
+
+        //CreateMap<Member, MemberViewModel>().ReverseMap();
+        // xx CreateMap<MemberViewModel,Member>();
+        // use  CreateMap<Member, MemberViewModel>().ReverseMap();  to map both ways
+        // ReverseMap(): Creates a reverse mapping automatically, allowing mapping in both directions.
+        // Member -> MemberViewModel and MemberViewModel -> Member.
+        // Instead of creating two separate CreateMap() configurations, use ReverseMap().
+
+        //CreateMap<Member, MemberViewModel>(MemberList.Destination);
+        //CreateMap<Member, MemberViewModel>(MemberList.Source);
+        //CreateMap<Member, MemberViewModel>(MemberList.None);
+
+        // MemberList.Destination: Validates that all destination properties have a mapping.
+        // MemberList.Source: Validates that all source properties are mapped to the destination.
+        // MemberList.None: Disables mapping validation for both source and destination.
+        #endregion
+
+        CreateMap<Member, MemberViewModel>()
+            .ForMember(dest => dest.Gender,
+            options => options.MapFrom(src => src.Gender.ToString()));
+
+        /*
+            Gender = MemberViewModel.Gender.ToString(),
+
+            DateOfBirth = MemberViewModel.DateOfBirth.ToString("dd/MM/yyyy"),
+        
+            Address = $"{MemberViewModel.Address.BuildingNumber} - {MemberViewModel.Address.Street} - {MemberViewModel.Address.City}",
+            
+            PlanName = MemberViewModel.MemberSubscriptions.FirstOrDefault()?.Plan.Name,
+            
+            Membershipstatus = membership is null ? null :
+                (membership.StartDate <= DateTime.Now ? "Active" : "Upcoming"),
+
+            MembershipStartDate = membership?.StartDate.ToString("dd/MM/yyyy") , 
+
+            MembershipEndDate = membership?.EndDate.ToString("dd/MM/yyyy") 
+         */
+        CreateMap<Member, MemberDetailsViewModel>()
+            .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
+            .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()))
+            .ForMember(dest => dest.Address, opt => opt.MapFrom(src => $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}"))
+            .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.MemberSubscriptions.Select(ms => ms.Plan.Name).FirstOrDefault()))
+
+            .ForMember(dest => dest.MembershipStartDate,
+                opt => opt.MapFrom(src => src.MemberSubscriptions.Any() ? src.MemberSubscriptions.First().StartDate.ToShortDateString() : null))
+
+            .ForMember(dest => dest.MembershipEndDate,
+                opt => opt.MapFrom(src => src.MemberSubscriptions.Any() ? src.MemberSubscriptions.First().EndDate.ToShortDateString() : null))
+
+            .ForMember(dest => dest.Membershipstatus, opt => opt.Ignore());
+
+        CreateMap<CreateMemberViewModel, Member>()
+            .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
+            {
+                City = src.City,
+                Street = src.Street,
+                BuildingNumber = src.BuildingNumber
+            }));
+    }
+    private void MapPlan()
+    {
+        CreateMap<Plan, PlanViewModel>();
+        CreateMap<Plan, UpdatePlanViewModel>()
+            .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Name)).ReverseMap();
+    }
+
+
+}
