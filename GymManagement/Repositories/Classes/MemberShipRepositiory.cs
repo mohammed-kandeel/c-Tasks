@@ -5,17 +5,26 @@ using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 namespace GymManagement.Repositories.Classes;
 
-public class MemberShipRepositiory /*(GymDbContext _dbContext)  */ : IMemberShipRepositiory
+public class MemberShipRepositiory(GymDbContext dbContext) : GenericRepository<MemberShip>(dbContext), IMemberShipRepositiory
 {
-    private readonly GymDbContext _dbContext;
-
-    public MemberShipRepositiory(GymDbContext dbContext)
+    public async Task<List<MemberShip>> GetAllMemberShipsWithMemberAndPlanAsync(Expression<Func<MemberShip, bool>>? predicate = null, CancellationToken ct = default)
     {
-        _dbContext = dbContext;
+        IQueryable<MemberShip> query = _dbContext.MemberShips
+                 .AsNoTracking()
+                 .Include(m => m.Member)
+                 .Include(m => m.Plan);
+        if (predicate is not null)
+            query = query.Where(predicate);
+
+        return await query.OrderBy(m => m.StartDate).ToListAsync(ct);
     }
-
-    public async Task<bool> AnyAcync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default)
+    public async Task<DateTime?> GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct)
     {
-        return await _dbContext.MemberShips.AnyAsync(predicate, ct);
+        //Get the latest end date of the membergs membership that have not ended
+        //Return null if the member has no active or upcoming memberships
+        return await _dbContext.MemberShips
+            .Where(m => m.MemberId == memberId && m.EndDate > now)
+            .MaxAsync(m=> (DateTime?)m.EndDate, ct);
     }
 }
+

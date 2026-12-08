@@ -1,4 +1,6 @@
 using GymManagement.Context;
+using GymManagement.DataSeeding;
+using GymManagement.Extintions;
 using GymManagement.Profiles;
 using GymManagement.Repositories.Classes;
 using GymManagement.Repositories.Interfaces;
@@ -9,7 +11,7 @@ namespace GymManagement;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
@@ -29,8 +31,10 @@ public class Program
         builder.Services.AddScoped<IplanRepositiory, planRepositiory>();
         builder.Services.AddScoped<IMemberShipRepositiory, MemberShipRepositiory>();
         builder.Services.AddScoped<IMemberRepository, MemberRepository>();
-        builder.Services.AddScoped<IPlanService, PlanService>(); 
+        builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+        builder.Services.AddScoped<IPlanService, PlanService>();
         builder.Services.AddScoped<IMemberService, MemberService>();
+        builder.Services.AddScoped<IMemberShipService, MemberShipService>();
 
         //default life time => Transient
         //builder.Services.AddAutoMapper(mapper=>mapper.AddProfile(new MappingProfile()));
@@ -70,6 +74,45 @@ public class Program
          */
 
         var app = builder.Build();
+
+        #region Data Seeding
+        /*
+       What happens in normal request ?
+       1] a request arrives
+       2] ASP .NET CORE Calls CreateScope()
+       3] Your controller & GymDbContext come from scope
+       4] the response is sent
+       5] the scope is disposed
+       */
+
+        ////creare dependency injection scope manually [outside an http request]
+        //using var scope = app.Services.CreateScope();
+        //// resolve the GymDbContext from DI container
+        //var dbContetxt = scope.ServiceProvider.GetRequiredService<GymDbContext>();
+        //// resolve the logger from DI container
+        //var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+        ////check for any pending migrations and apply them
+        //var pending = (await dbContetxt.Database.GetPendingMigrationsAsync()).ToList();
+        //if (pending.Count > 0)
+        //{
+        //    logger.LogInformation($"Applying {pending.Count} pending migrations");
+        //    await dbContetxt.Database.MigrateAsync();
+        //    logger.LogInformation($"Applied {pending.Count} pending migrations");
+        //}
+        //else
+        //{
+        //    logger.LogInformation($"No pending migrations found");
+        //}
+        ////build the path to the seed files folder
+        ////var seedFilesPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "files");
+        //var seedFilesPath = Path.Combine(app.Environment.ContentRootPath, "wwwroot", "files");
+        ////seed the data
+        //await GymDataSeeding.SeedAsync(dbContetxt, seedFilesPath, logger);
+
+        #endregion
+
+        //Extintions Method to webApplication type
+        await app.MigrateAndSeedAsync();
 
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())

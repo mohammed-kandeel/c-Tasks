@@ -89,6 +89,6 @@ public class PlanService : IPlanService
     }
     private async Task<bool> HasCurrentMembershipsAsync(int planId, CancellationToken ct)
     {
-        return await _memberShipRepositiory.AnyAcync(m => m.PlanId == planId && m.EndDate > DateTime.Now, ct);
+        return await _memberShipRepositiory.AnyAsync(m => m.PlanId == planId && m.EndDate > DateTime.Now, ct);
     }
 }

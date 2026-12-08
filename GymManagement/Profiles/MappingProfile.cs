@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using GymManagement.Entities;
 using GymManagement.ViewModels.Member;
+using GymManagement.ViewModels.MemberShip;
 using GymManagement.ViewModels.Plan;
 using System.Reflection;
 namespace GymManagement.Profiles;
@@ -11,6 +12,7 @@ public class MappingProfile : Profile
     {
         MapPlan();
         MapMember();
+        MapMemberShip();
     }
 
     private void MapMember()
@@ -82,7 +84,7 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street))
             .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber));
 
-          
+
         //Member.Address.City [destination has complex / nested properties]
         CreateMap<UpdateMemberViewModel, Member>()
             .ForMember(dest => dest.Name, opt => opt.Ignore())
@@ -106,5 +108,17 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Name)).ReverseMap();
     }
 
+    private void MapMemberShip()
+    {
+        CreateMap<MemberShip, MemberShipViewModel>()
+            .ForMember(d => d.PlanName, o => o.MapFrom(s => s.Plan.Name))
+            .ForMember(d => d.MemberName, o => o.MapFrom(s => s.Member.Name));
+
+        /*
+         if the property name = object name + property name
+         (Member + Name = MemberName) , AutoMapper flattens to it automatically
+         Flattening only works from a. nested source to a flat destiantion
+        */
+    }
 
 }

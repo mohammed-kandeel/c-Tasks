@@ -34,7 +34,7 @@ public class MemberService : IMemberService
     }
     public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
     {
-        var members = await _memberRepository.GetAllMembersAsync(ct);
+        var members = await _memberRepository.GetAllAsync(ct);
         var viewModel = _mapper.Map<IEnumerable<Member>, IEnumerable<MemberViewModel>>(members);
         //return members.Select(m => new MemberViewModel
         //{
@@ -83,7 +83,7 @@ public class MemberService : IMemberService
     }
     public async Task<bool> UpdateDetailsMemberAsync(int memberId, UpdateMemberViewModel model, CancellationToken ct = default)
     {
-        var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberId, ct: ct);
+        var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberId, tracking:true,ct: ct);
         if (member is null)
             return false;
 
@@ -105,7 +105,7 @@ public class MemberService : IMemberService
         if (member is null)
             return false;
 
-        if (await _memberShipRepositiory.AnyAcync(m => m.Id == memberId && m.EndDate > DateTime.Now, ct))
+        if (await _memberShipRepositiory.AnyAsync(m => m.Id == memberId && m.EndDate > DateTime.Now, ct))
             return false;
 
         return await _memberRepository.DeleteAsync(member, ct) > 0;
