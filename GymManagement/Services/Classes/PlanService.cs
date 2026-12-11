@@ -6,20 +6,20 @@ namespace GymManagement.Services.Classes;
 
 public class PlanService : IPlanService
 {
-    private readonly IplanRepositiory _planRepositiory;
-    private readonly IMemberShipRepositiory _memberShipRepositiory;
+    private readonly IPlanRepository _planRepository;
+    private readonly IMembershipRepository _membershipRepository;
     private readonly IMapper _mapper;
 
-    public PlanService(IplanRepositiory planRepositiory, IMemberShipRepositiory memberShipRepositiory,IMapper mapper)
+    public PlanService(IPlanRepository planRepository, IMembershipRepository membershipRepository,IMapper mapper)
     {
-        _planRepositiory = planRepositiory;
-        _memberShipRepositiory = memberShipRepositiory;
+        _planRepository = planRepository;
+        _membershipRepository = membershipRepository;
         _mapper = mapper;
     }
 
     public async Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken ct)
     {
-        var plans = await _planRepositiory.GetAllAsync(ct);
+        var plans = await _planRepository.GetAllAsync(ct);
         return _mapper.Map<IEnumerable<PlanViewModel>>(plans);
         //return plans.Select(p => new PlanViewModel()
         //{
@@ -36,7 +36,7 @@ public class PlanService : IPlanService
         if (id <= 0)
             return null;
 
-        var plan = await _planRepositiory.GetPlanByIdAsync(id, ct);
+        var plan = await _planRepository.GetByIdAsync(id, ct);
 
         if (plan is null || !plan.IsActive)
             return null;
@@ -59,7 +59,7 @@ public class PlanService : IPlanService
         if (id <= 0)
             return false;
 
-        var plan = await _planRepositiory.GetPlanByIdAsync(id, ct);
+        var plan = await _planRepository.GetByIdAsync(id, ct);
         if (plan is null || !plan.IsActive)
             return false;
 
@@ -68,7 +68,7 @@ public class PlanService : IPlanService
 
          _mapper.Map(model,plan);
 
-        return await _planRepositiory.UpdateAsync(ct) > 0;
+        return await _planRepository.UpdateAsync(ct) > 0;
 
         //plan.Name = model.PlanName;
         //plan.Price = model.Price;
@@ -78,17 +78,17 @@ public class PlanService : IPlanService
     }
     public async Task<bool> ToggleStatusAsync(int id, CancellationToken ct)
     {
-        var plan = await _planRepositiory.GetPlanByIdAsync(id, ct);
+        var plan = await _planRepository.GetByIdAsync(id, ct);
         if (plan is null || (plan.IsActive && await HasCurrentMembershipsAsync(id, ct)))
             return false;
 
         plan.IsActive = !plan.IsActive;
         plan.UpdatedAt = DateTime.Now;
 
-        return await _planRepositiory.UpdateAsync(ct) > 0;
+        return await _planRepository.UpdateAsync(ct) > 0;
     }
     private async Task<bool> HasCurrentMembershipsAsync(int planId, CancellationToken ct)
     {
-        return await _memberShipRepositiory.AnyAsync(m => m.PlanId == planId && m.EndDate > DateTime.Now, ct);
+        return await _membershipRepository.AnyAsync(m => m.PlanId == planId && m.EndDate > DateTime.Now, ct);
     }
 }

@@ -4,11 +4,12 @@ using GymManagement.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 namespace GymManagement.Repositories.Classes;
 
-public class planRepositiory /*(GymDbContext _dbContext) /* primary constractor  */ : IplanRepositiory
+
+public class planRepository /*(GymDbContext _dbContext) /* primary constractor  */ : IPlanRepository
 {
     //private readonly GymDbContext _dbContext = new GymDbContext();
     private readonly GymDbContext _dbContext;
-    public planRepositiory(GymDbContext dbContext)
+    public planRepository(GymDbContext dbContext)
     {
         _dbContext = dbContext;
     }
@@ -17,7 +18,7 @@ public class planRepositiory /*(GymDbContext _dbContext) /* primary constractor 
     {
         return await _dbContext.Plans.AsNoTracking().ToListAsync(ct);
     }
-    public async Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default)
+    public async Task<Plan?> GetByIdAsync(int id, CancellationToken ct = default)
     {
         //return await _dbContext.Plans.FindAsync(new object[] { id }, cancellationToken: ct);
         return await _dbContext.Plans.FindAsync([id], cancellationToken: ct);

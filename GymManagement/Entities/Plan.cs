@@ -9,5 +9,5 @@ public class Plan : BaseEntity
     public bool IsActive { get; set; }
 
     // Relationship
-    public ICollection<MemberShip> PlanSubscriptions { get; set; } = default!;
+    public ICollection<Membership> PlanSubscriptions { get; set; } = default!;
 }

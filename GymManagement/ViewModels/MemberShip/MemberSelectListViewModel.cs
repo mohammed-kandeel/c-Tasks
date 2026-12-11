@@ -1,4 +1,4 @@
-﻿namespace GymManagement.ViewModels.MemberShip;
+﻿namespace GymManagement.ViewModels.Membership;
 
 public class MemberSelectListViewModel
 {

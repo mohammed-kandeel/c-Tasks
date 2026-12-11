@@ -22,7 +22,7 @@ public class GymDbContext : DbContext
     #region DbSets
     public DbSet<Trainer> Trainers { get; set; }
     public DbSet<Member> Members { get; set; }
-    public DbSet<MemberShip> MemberShips { get; set; }
+    public DbSet<Membership> Memberships { get; set; }
     public DbSet<Session> Sessions { get; set; }
     public DbSet<Plan> Plans { get; set; }
     #endregion

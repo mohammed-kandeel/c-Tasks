@@ -1,6 +1,6 @@
-﻿namespace GymManagement.ViewModels.MemberShip;
+﻿namespace GymManagement.ViewModels.Membership;
 
-public class MemberShipViewModel
+public class MembershipViewModel
 {
     public int MemberId { get; set; }
     public string MemberName { get; set; } = default!;
@@ -11,8 +11,8 @@ public class MemberShipViewModel
     public string Status { get; set; } = default!;
 
     //endDate - DateTime.Now => TotalDays
-    //EndDate - DateTime.Now -- > remaing time as a time span
-    //Convert the remaing time into days
+    //EndDate - DateTime.Now -- > remaining time as a time span
+    //Convert the remaining time into days
     //(int) -- > convert the result into int
     //Max (e, .. ) -- > membership expired -- > replace negative numbers with 0
     public int RemainingDays => Math.Max(0, (int)Math.Ceiling((EndDate - DateTime.Now).TotalDays));

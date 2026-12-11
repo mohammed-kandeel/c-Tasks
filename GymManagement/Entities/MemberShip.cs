@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 namespace GymManagement.Entities;
 
-public class MemberShip : BaseEntity
+public class Membership : BaseEntity
 {
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }

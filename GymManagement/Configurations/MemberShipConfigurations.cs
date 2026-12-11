@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 namespace GymManagement.Configurations;
 
-public class MemberShipConfigurations : IEntityTypeConfiguration<MemberShip>
+public class MemberShipConfigurations : IEntityTypeConfiguration<Membership>
 {
-    public void Configure(EntityTypeBuilder<MemberShip> builder)
+    public void Configure(EntityTypeBuilder<Membership> builder)
     {
         builder.HasKey(m => m.Id);
         builder.Property(m => m.CreatedAt).HasDefaultValueSql("GETDATE()");
@@ -21,3 +21,4 @@ public class MemberShipConfigurations : IEntityTypeConfiguration<MemberShip>
                .OnDelete(DeleteBehavior.Restrict);
     }
 }
+

@@ -97,15 +97,15 @@ namespace GymManagement.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_MemberShips", x => x.Id);
+                    table.PrimaryKey("PK_Memberships", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_MemberShips_Members_MemberId",
+                        name: "FK_Memberships_Members_MemberId",
                         column: x => x.MemberId,
                         principalTable: "Members",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_MemberShips_Plans_PlanId",
+                        name: "FK_Memberships_Plans_PlanId",
                         column: x => x.PlanId,
                         principalTable: "Plans",
                         principalColumn: "Id",

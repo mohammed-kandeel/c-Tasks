@@ -2,8 +2,8 @@
 using System.Linq.Expressions;
 namespace GymManagement.Repositories.Interfaces;
 
-public interface IMemberShipRepositiory : IGenericRepository<MemberShip>
+public interface IMembershipRepository : IGenericRepository<Membership>
 {
-    Task<List<MemberShip>> GetAllMemberShipsWithMemberAndPlanAsync(Expression<Func<MemberShip, bool>>? predicate = null, CancellationToken ct = default);
+    Task<List<Membership>> GetAllMembershipsWithMemberAndPlanAsync(Expression<Func<Membership, bool>>? predicate = null, CancellationToken ct = default);
     Task<DateTime?> GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct);
 }

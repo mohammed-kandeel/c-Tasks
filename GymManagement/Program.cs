@@ -28,13 +28,14 @@ public class Program
         });
 
         // 
-        builder.Services.AddScoped<IplanRepositiory, planRepositiory>();
-        builder.Services.AddScoped<IMemberShipRepositiory, MemberShipRepositiory>();
+        builder.Services.AddScoped<IPlanRepository, planRepository>();
+        builder.Services.AddScoped<IMembershipRepository, MemberShipRepository>();
         builder.Services.AddScoped<IMemberRepository, MemberRepository>();
         builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
         builder.Services.AddScoped<IPlanService, PlanService>();
         builder.Services.AddScoped<IMemberService, MemberService>();
-        builder.Services.AddScoped<IMemberShipService, MemberShipService>();
+        builder.Services.AddScoped<IMembershipService, MembershipService>();
+        builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
 
         //default life time => Transient
         //builder.Services.AddAutoMapper(mapper=>mapper.AddProfile(new MappingProfile()));
@@ -47,9 +48,9 @@ public class Program
 
         });
 
-        //builder.Services.AddSingleton<IplanRepositiory, planRepositiory>();
+        //builder.Services.AddSingleton<IPlanRepository, planRepository>();
 
-        //builder.Services.AddTransient<IplanRepositiory, planRepositiory>();
+        //builder.Services.AddTransient<IPlanRepository, planRepository>();
         /*
         1]  AddSingleton
         --> Ask Clr to create one instance per application
@@ -64,13 +65,13 @@ public class Program
         */
 
         /*
-         - Singelton service can not depend on scoped service [Liftetime mismatch]
-         - Scoped service can depend on singelton service
+         - Singleton service can not depend on scoped service [Life time mismatch]
+         - Scoped service can depend on singleton service
 
-         - Singeltion -> Singelton
-         - Singelton -> Not allowed -> Scoped
+         - Singleton -> Singleton
+         - Singleton -> Not allowed -> Scoped
          - Scoped -> Scoped
-         - Scoped -> allowed -> Singelton
+         - Scoped -> allowed -> Singleton
          */
 
         var app = builder.Build();
@@ -85,18 +86,18 @@ public class Program
        5] the scope is disposed
        */
 
-        ////creare dependency injection scope manually [outside an http request]
+        ////create dependency injection scope manually [outside an http request]
         //using var scope = app.Services.CreateScope();
         //// resolve the GymDbContext from DI container
-        //var dbContetxt = scope.ServiceProvider.GetRequiredService<GymDbContext>();
+        //var dbContext = scope.ServiceProvider.GetRequiredService<GymDbContext>();
         //// resolve the logger from DI container
         //var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
         ////check for any pending migrations and apply them
-        //var pending = (await dbContetxt.Database.GetPendingMigrationsAsync()).ToList();
+        //var pending = (await dbContext.Database.GetPendingMigrationsAsync()).ToList();
         //if (pending.Count > 0)
         //{
         //    logger.LogInformation($"Applying {pending.Count} pending migrations");
-        //    await dbContetxt.Database.MigrateAsync();
+        //    await dbContext.Database.MigrateAsync();
         //    logger.LogInformation($"Applied {pending.Count} pending migrations");
         //}
         //else
@@ -107,11 +108,11 @@ public class Program
         ////var seedFilesPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "files");
         //var seedFilesPath = Path.Combine(app.Environment.ContentRootPath, "wwwroot", "files");
         ////seed the data
-        //await GymDataSeeding.SeedAsync(dbContetxt, seedFilesPath, logger);
+        //await GymDataSeeding.SeedAsync(dbContext, seedFilesPath, logger);
 
         #endregion
 
-        //Extintions Method to webApplication type
+        //Extinctions Method to webApplication type
         await app.MigrateAndSeedAsync();
 
         // Configure the HTTP request pipeline.

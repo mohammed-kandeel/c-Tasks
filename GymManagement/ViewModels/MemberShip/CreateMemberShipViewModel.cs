@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
-namespace GymManagement.ViewModels.MemberShip;
+namespace GymManagement.ViewModels.Membership;
 
-public class CreateMemberShipViewModel
+public class CreateMembershipViewModel
 {
     [Range(1, int.MaxValue, ErrorMessage = "Please select a valid plan.")]
     [Display(Name = "Plan")]
