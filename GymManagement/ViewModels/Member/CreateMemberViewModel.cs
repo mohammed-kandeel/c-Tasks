@@ -5,6 +5,27 @@ namespace GymManagement.ViewModels.Member;
 
 public class CreateMemberViewModel
 {
+
+
+    /*
+    IFormFile : interface c#
+    Represent a file uploaded by user and provides access to its info and content
+
+    FileName -- > Get the original name of the uploaded file
+
+    Length -- > Get the size in bytes
+
+    ContentType -- > Get The MIME TYPE [image/jpeg , application/pdf]
+
+    OpenReadStream () -- > Open a stream to read the uploaded file's content to read file byte by byte
+
+    CopyToAsync() --> copies the uploaded file content to another stream
+    
+    */
+    [Required(ErrorMessage ="Profile photo is required")]
+    [DisplayName("Profile Photo")]
+    public IFormFile PhotoFile { get; set; } = default!;
+
     [Required(ErrorMessage = "Name is requered")]
     [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50")]
     [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contains letters and spaces")]

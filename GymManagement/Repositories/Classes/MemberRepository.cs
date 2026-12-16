@@ -33,4 +33,8 @@ public class MemberRepository(GymDbContext gymDbContext) : GenericRepository<Mem
          */
     }
 
+    public async Task<string?> GetPhotoAsync(int memberId, CancellationToken ct = default)
+    {
+        return await _Set.AsNoTracking().Where(m => m.Id == memberId).Select(m => m.Photo).FirstOrDefaultAsync(ct);
+    }
 }

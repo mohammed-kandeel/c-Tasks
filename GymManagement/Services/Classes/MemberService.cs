@@ -11,12 +11,19 @@ public class MemberService : IMemberService
     private readonly IMemberRepository _memberRepository;
     private readonly IMapper _mapper;
     private readonly IMembershipRepository _membershipRepository;
+    private readonly IAttachmentService _attachmentService;
+    private const string PhotosFolder = "MemberPictures";
     //ctor
-    public MemberService(IMemberRepository memberRepository, IMapper mapper, IMembershipRepository membershipRepository)
+    public MemberService(
+        IMemberRepository memberRepository,
+        IMapper mapper,
+        IMembershipRepository membershipRepository,
+        IAttachmentService attachmentService)
     {
         _memberRepository = memberRepository;
         _mapper = mapper;
         _membershipRepository = membershipRepository;
+        _attachmentService = attachmentService;
     }
     //meths
     public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
@@ -29,8 +36,18 @@ public class MemberService : IMemberService
         if (await _memberRepository.AnyAsync(m => m.Phone == model.Phone || m.Email == model.Email, ct))
             return false;
 
+        await using var photoStream = model.PhotoFile.OpenReadStream();
+        var photo = await _attachmentService.UploadAsync(photoStream, model.PhotoFile.FileName, PhotosFolder, ct);
+        if (string.IsNullOrEmpty(photo))
+            return false;
+
         var member = _mapper.Map<Member>(model);
-        return await _memberRepository.AddAsync(member, ct) > 0;
+        member.Photo = photo; //name of photo
+
+        var result = await _memberRepository.AddAsync(member, ct) > 0;
+        if (!result)//adding to db failed [rollback --> delete the uploaded img]
+            _attachmentService.Delete(photo, PhotosFolder);
+        return true;
     }
     public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
     {
@@ -83,7 +100,7 @@ public class MemberService : IMemberService
     }
     public async Task<bool> UpdateDetailsMemberAsync(int memberId, UpdateMemberViewModel model, CancellationToken ct = default)
     {
-        var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberId, tracking:true,ct: ct);
+        var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberId, tracking: true, ct: ct);
         if (member is null)
             return false;
 
@@ -108,6 +125,15 @@ public class MemberService : IMemberService
         if (await _membershipRepository.AnyAsync(m => m.MemberId == memberId && m.EndDate > DateTime.Now, ct))
             return false;
 
-        return await _memberRepository.DeleteAsync(member, ct) > 0;
+        var result = await _memberRepository.DeleteAsync(member, ct) > 0;
+        if (result && member.Photo is not null)
+            _attachmentService.Delete(member.Photo, PhotosFolder);
+
+        return result;
+    }
+
+    public async Task<string?> GetMemberPhotoAsync(int memberId, CancellationToken ct = default)
+    {
+        return await _memberRepository.GetPhotoAsync(memberId, ct);
     }
 }

@@ -36,6 +36,7 @@ public class Program
         builder.Services.AddScoped<IMemberService, MemberService>();
         builder.Services.AddScoped<IMembershipService, MembershipService>();
         builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+        builder.Services.AddScoped<IAttachmentService, AttachmentService>();
 
         //default life time => Transient
         //builder.Services.AddAutoMapper(mapper=>mapper.AddProfile(new MappingProfile()));

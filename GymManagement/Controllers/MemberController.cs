@@ -6,9 +6,12 @@ namespace GymManagement.Controllers;
 public class MemberController : Controller
 {
     private readonly IMemberService _memberService;
-    public MemberController(IMemberService memberService)
+    private readonly IAttachmentService _attachmentService;
+
+    public MemberController(IMemberService memberService, IAttachmentService attachmentService)
     {
         _memberService = memberService;
+        _attachmentService = attachmentService;
     }
 
     #region Index
@@ -114,5 +117,20 @@ public class MemberController : Controller
         return RedirectToAction(nameof(Index));
 
     }
+    #endregion
+
+    #region picture
+    [HttpGet]
+    public async Task<IActionResult> picture(int id, CancellationToken ct)
+    {
+        var photo = await _memberService.GetMemberPhotoAsync(id, ct);
+        if (string.IsNullOrEmpty(photo)) return NotFound();
+
+        var file = _attachmentService.GetFile(photo, "MemberPictures");
+         if(file is null) return NotFound();
+
+        return File(file.Value.stream,file.Value.contentType);
+    }
+
     #endregion
 }
