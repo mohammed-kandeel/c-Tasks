@@ -18,13 +18,16 @@ public class MemberService : IMemberService
         IMemberRepository memberRepository,
         IMapper mapper,
         IMembershipRepository membershipRepository,
-        IAttachmentService attachmentService)
+        IAttachmentService attachmentService
+        )
     {
         _memberRepository = memberRepository;
         _mapper = mapper;
         _membershipRepository = membershipRepository;
         _attachmentService = attachmentService;
     }
+
+    
     //meths
     public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
     {
@@ -136,4 +139,6 @@ public class MemberService : IMemberService
     {
         return await _memberRepository.GetPhotoAsync(memberId, ct);
     }
+
+
 }

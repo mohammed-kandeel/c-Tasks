@@ -1,5 +1,7 @@
 ﻿using GymManagement.Context;
 using GymManagement.DataSeeding;
+using GymManagement.Entities.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 namespace GymManagement.Extintions;
 
@@ -39,5 +41,11 @@ public static class ProgramExtensions
         var seedFilesPath = Path.Combine(app.Environment.ContentRootPath, "wwwroot", "files");
         //seed the data
         await GymDataSeeding.SeedAsync(dbContetxt, seedFilesPath, logger);
+
+        //seeding Identity
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+
+        await IdentityDataSeeding.SeedIdentityAsync(userManager, roleManager, logger);
     }
 }

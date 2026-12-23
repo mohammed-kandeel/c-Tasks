@@ -1,0 +1,9 @@
+@ClinicMangement.Api_HostAddress = http://localhost:5102/api
+
+GET {{ClinicMangement.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+
+#browser , swagger , postman , http

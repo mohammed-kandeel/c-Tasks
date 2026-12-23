@@ -1,10 +1,8 @@
 ﻿using GymManagement.Context;
 using GymManagement.Entities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-
 namespace GymManagement.DataSeeding;
 
 public static class GymDataSeeding
@@ -79,7 +77,6 @@ public static class GymDataSeeding
 
         // deserialize from json  into list<T>
         return JsonSerializer.Deserialize<List<T>>(data, options) ?? [];
-
     }
 
 }

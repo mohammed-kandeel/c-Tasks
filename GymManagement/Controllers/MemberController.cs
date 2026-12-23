@@ -1,8 +1,10 @@
 ﻿using GymManagement.Services.Interfaces;
 using GymManagement.ViewModels.Member;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 namespace GymManagement.Controllers;
 
+[Authorize(Roles ="SuberAdmin")]
 public class MemberController : Controller
 {
     private readonly IMemberService _memberService;
@@ -127,9 +129,9 @@ public class MemberController : Controller
         if (string.IsNullOrEmpty(photo)) return NotFound();
 
         var file = _attachmentService.GetFile(photo, "MemberPictures");
-         if(file is null) return NotFound();
+        if (file is null) return NotFound();
 
-        return File(file.Value.stream,file.Value.contentType);
+        return File(file.Value.stream, file.Value.contentType);
     }
 
     #endregion

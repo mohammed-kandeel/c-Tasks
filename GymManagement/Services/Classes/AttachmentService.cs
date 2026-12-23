@@ -16,6 +16,7 @@ public class AttachmentService : IAttachmentService
     }
     public async Task<string?> UploadAsync(Stream fileStream, string fileName, string folderName, CancellationToken ct = default)
     {
+        
         // 1] Validate uploaded file [exits , readable , not empty , not greater than 5MB]
         if (fileStream is null || !fileStream.CanRead) return null!;
         if (fileStream.Length == 0) return null!;
@@ -122,4 +123,7 @@ public class AttachmentService : IAttachmentService
         var stream = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read);
         return (stream, contentType);
     }
+
+
+   
 }

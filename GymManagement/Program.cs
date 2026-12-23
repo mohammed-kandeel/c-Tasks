@@ -1,11 +1,13 @@
 using GymManagement.Context;
-using GymManagement.DataSeeding;
+using GymManagement.Entities.Identity;
 using GymManagement.Extintions;
+using GymManagement.MailHelper;
 using GymManagement.Profiles;
 using GymManagement.Repositories.Classes;
 using GymManagement.Repositories.Interfaces;
 using GymManagement.Services.Classes;
 using GymManagement.Services.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 namespace GymManagement;
 
@@ -15,9 +17,22 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
+
+
         // Add services to the container.
         builder.Services.AddControllersWithViews();
 
+        // API
+        //builder.Services.AddControllers(); 
+
+        //Register services for Full MVC Framework [Controllers , Views , Razor pages , and more]
+        //builder.Services.AddMvc();
+
+        //Register the core MVC services 
+        //builder.Services.AddMvcCore();
+
+        //Razor
+        //builder.Services.AddRazorPages();
 
         //register service in DI container
         builder.Services.AddDbContext<GymDbContext>(options =>
@@ -37,6 +52,7 @@ public class Program
         builder.Services.AddScoped<IMembershipService, MembershipService>();
         builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
         builder.Services.AddScoped<IAttachmentService, AttachmentService>();
+        builder.Services.AddScoped<IMailService, MailService>();
 
         //default life time => Transient
         //builder.Services.AddAutoMapper(mapper=>mapper.AddProfile(new MappingProfile()));
@@ -48,6 +64,45 @@ public class Program
             mapper.AddProfile(new MappingProfile());
 
         });
+
+        #region Identity
+
+        //Identity
+        // shode tell asp.net core 
+        // which dbcontext he will use  
+        // and he will use efcore to get and retrif user in database 
+
+        //builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+        builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+        {
+            options.User.RequireUniqueEmail = true;
+            options.Password.RequiredLength = 6;
+
+            // Default options for pass : Upper case , lower case , min 6
+            options.Password.RequireUppercase = true;
+            options.Password.RequireLowercase = true;
+            options.Password.RequireDigit = true;
+
+            options.Lockout.MaxFailedAccessAttempts = 5;
+            options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+        }).AddEntityFrameworkStores<GymDbContext>()
+        .AddDefaultTokenProviders();
+
+        // Change the default Identity token expiration time from 1 day to 2 hours.
+        builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
+        {
+            options.TokenLifespan = TimeSpan.FromHours(2);
+        });
+
+        builder.Services.ConfigureApplicationCookie(o =>
+        {
+            o.LoginPath = "/Account/Login";
+            o.AccessDeniedPath = "/Account/AccessDenied";
+        });
+
+        builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
+
+        #endregion
 
         //builder.Services.AddSingleton<IPlanRepository, planRepository>();
 
@@ -127,14 +182,25 @@ public class Program
         app.UseHttpsRedirection();
         app.UseRouting();
 
-        app.UseAuthorization();
+        app.UseAuthentication();//who are you
+        app.UseAuthorization();//what can you do
 
         app.MapStaticAssets();
+
+
+        //app.MapControllerRoute(
+        //    name: "default",
+        //    pattern: "{controller=Home}/{action=Index}/{id?}")
+        //    .WithStaticAssets();
+
+
         app.MapControllerRoute(
-            name: "default",
-            pattern: "{controller=Home}/{action=Index}/{id?}")
-            .WithStaticAssets();
+          name: "default",
+          pattern: "{controller=Account}/{action=Login}/{id?}")
+          .WithStaticAssets();
 
         app.Run();
     }
+
 }
+
