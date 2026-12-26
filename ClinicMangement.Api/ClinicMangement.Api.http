@@ -6,4 +6,14 @@ Accept: application/json
 ###
 
 
-#browser , swagger , postman , http
+#browser , swagger , postman , http 
+
+###
+# post{{ClinicMangement.Api_HostAddress}}/clinics
+# Conttent-Type:application/json
+# {
+#   name:"Smile clinic"
+# }
+
+
+ 

@@ -1,8 +1,8 @@
 ﻿using GymManagement.Context;
 using GymManagement.Entities;
-using GymManagement.Repositories.Interfaces;
-using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
+using Microsoft.EntityFrameworkCore;
+using GymManagement.Repositories.Interfaces;
 namespace GymManagement.Repositories.Classes;
 
 public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEntity : BaseEntity
@@ -10,12 +10,14 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
     //field
     protected readonly GymDbContext _dbContext;
     protected readonly DbSet<TEntity> _Set;
+    
     //ctor
     public GenericRepository(GymDbContext dbContext)
     {
         _dbContext = dbContext;
         _Set = dbContext.Set<TEntity>();
     }
+
     //meths
     public async Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken ct = default)
     {
@@ -35,20 +37,24 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
     {
         return await _Set.AsNoTracking().AnyAsync(predicate, cancellationToken: ct);
     }
+    
     public async Task<int> AddAsync(TEntity entity, CancellationToken ct = default)
     {
         _Set.Add(entity);
         return await _SaveAsync(ct);
     }
+  
     public async Task<int> DeleteAsync(TEntity entity, CancellationToken ct = default)
     {
         _Set.Remove(entity);
         return await _SaveAsync(ct);
     }
+    
     public async Task<int> UpdateAsync(CancellationToken ct = default)
     {
         return await _SaveAsync(ct);
     }
+    
     private async Task<int> _SaveAsync(CancellationToken ct)
     {
         try

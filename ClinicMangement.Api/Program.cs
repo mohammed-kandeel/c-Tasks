@@ -1,10 +1,19 @@
+using ClinicMangement.Api.Contexts;
+using ClinicMangement.Api.Profiles;
+using ClinicMangement.Api.Repository.Classes;
+using ClinicMangement.Api.Repository.Interfaces;
+using ClinicMangement.Api.Services.Classes;
+using ClinicMangement.Api.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 namespace ClinicMangement.Api;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
 
         // Add services to the container.
 
@@ -27,20 +36,40 @@ public class Program
          */
         builder.Services.AddSwaggerGen();
 
+        builder.Services.AddDbContext<ClinicDbContext>(options =>
+        {
+            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+        });
+        builder.Services.AddAutoMapper(config =>
+        {
+            config.AddProfile(new MappingProfile());
+        });
+        
+        
+        #region Repository
+        builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+        #endregion
+
+        #region Services
+        builder.Services.AddScoped<IClinicServices, ClinicServices>();
+        builder.Services.AddScoped<IDoctorServices, DoctorServices>();
+        #endregion
 
         var app = builder.Build();
 
+        await app.MigrateAndSeedAsync();
+         
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
         {
             //create an endpoint that expose the api doc as json
-            // http://localhost:5048/openapi/v1.json
+            // http://localhost:5102/openapi/v1.json
 
-            app.MapOpenApi();
+            //app.MapOpenApi();
             //app.MapOpenApi("openapi/v2.json");
 
             //Middlware making the generated doc accessible over http
-            //http://localhost:5048/swagger/v1/swagger.json
+            // http://localhost:5102/swagger/v1/swagger.json
             app.UseSwagger();
 
             //Middleware explore and testt the apis from the GUI

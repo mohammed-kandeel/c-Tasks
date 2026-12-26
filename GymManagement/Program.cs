@@ -62,7 +62,6 @@ public class Program
         builder.Services.AddAutoMapper(mapper =>
         {
             mapper.AddProfile(new MappingProfile());
-
         });
 
         #region Identity
