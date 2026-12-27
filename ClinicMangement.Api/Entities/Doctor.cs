@@ -1,6 +1,6 @@
-﻿using ClinicMangement.Api.Entities.Enum;
+﻿using ClinicManagement.Api.Entities.Enum;
 
-namespace ClinicMangement.Api.Entities;
+namespace ClinicManagement.Api.Entities;
 
 public class Doctor : BaseEntity
 {

@@ -1,6 +1,6 @@
-@ClinicMangement.Api_HostAddress = http://localhost:5102/api
+@ClinicManagement.Api_HostAddress = http://localhost:5102/api
 
-GET {{ClinicMangement.Api_HostAddress}}/weatherforecast/
+GET {{ClinicManagement.Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
@@ -9,7 +9,7 @@ Accept: application/json
 #browser , swagger , postman , http 
 
 ###
-# post{{ClinicMangement.Api_HostAddress}}/clinics
+# post{{ClinicManagement.Api_HostAddress}}/clinics
 # Conttent-Type:application/json
 # {
 #   name:"Smile clinic"

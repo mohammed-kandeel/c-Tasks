@@ -1,4 +1,4 @@
-namespace ClinicMangement.Api
+namespace ClinicManagement.Api
 {
     public class WeatherForecast
     {

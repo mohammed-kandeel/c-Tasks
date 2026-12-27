@@ -36,6 +36,6 @@
     <Project Path="MVC_1/1 - MVC.csproj" Id="d03d535c-3478-4d87-9f23-9ac749c496cf" />
   </Folder>
   <Folder Name="/7 - API (MC [web service])/">
-    <Project Path="ClinicMangement.Api/ClinicMangement.Api.csproj" Id="42dde3a8-122e-461c-986f-2ba1511a3299" />
+    <Project Path="ClinicMangement.Api/ClinicManagement.Api.csproj" Id="42dde3a8-122e-461c-986f-2ba1511a3299" />
   </Folder>
 </Solution>

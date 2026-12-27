@@ -1,12 +1,13 @@
-using ClinicMangement.Api.Contexts;
-using ClinicMangement.Api.Profiles;
-using ClinicMangement.Api.Repository.Classes;
-using ClinicMangement.Api.Repository.Interfaces;
-using ClinicMangement.Api.Services.Classes;
-using ClinicMangement.Api.Services.Interfaces;
+using ClinicManagement.Api.Contexts;
+using ClinicManagement.Api.Exceptions;
+using ClinicManagement.Api.Profiles;
+using ClinicManagement.Api.Repositories.Classes;
+using ClinicManagement.Api.Repositories.Interfaces;
+using ClinicManagement.Api.Services.Classes;
+using ClinicManagement.Api.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace ClinicMangement.Api;
+namespace ClinicManagement.Api;
 
 public class Program
 {
@@ -44,8 +45,8 @@ public class Program
         {
             config.AddProfile(new MappingProfile());
         });
-        
-        
+
+
         #region Repository
         builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
         #endregion
@@ -55,10 +56,17 @@ public class Program
         builder.Services.AddScoped<IDoctorServices, DoctorServices>();
         #endregion
 
+        //builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+        //builder.Services.AddProblemDetails();
+        builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails();
+
         var app = builder.Build();
 
         await app.MigrateAndSeedAsync();
-         
+
+        //Middleware : Pass exception to any implementation of IExceptionHandler
+        app.UseExceptionHandler();
+
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
         {

@@ -1,9 +1,8 @@
 ﻿using AutoMapper;
-using ClinicMangement.Api.DTOs.Clinics;
-using ClinicMangement.Api.DTOs.Doctors;
-using ClinicMangement.Api.Entities;
-using ClinicMangement.Api.Entities.Enum;
-namespace ClinicMangement.Api.Profiles;
+using ClinicManagement.Api.DTOs.Clinics;
+using ClinicManagement.Api.DTOs.Doctors;
+using ClinicManagement.Api.Entities;
+namespace ClinicManagement.Api.Profiles;
 
 public class MappingProfile : Profile
 {
@@ -24,11 +23,7 @@ public class MappingProfile : Profile
     {
         CreateMap<Doctor, DoctorDto>()
             .ForMember(dest => dest.Title, opt => opt.MapFrom(src => src.Title.ToString()));
-
-        CreateMap<CreateDoctorDto, Doctor>()
-            .ForMember(dest => dest.Title, opt => opt.MapFrom(src => Enum.Parse<DoctorRank>(src.Title, true)));
-
-        CreateMap<UpdateDoctorDto, Doctor>()
-            .ForMember(dest => dest.Title, opt => opt.MapFrom(src => Enum.Parse<DoctorRank>(src.Title, true)));
+        CreateMap<CreateDoctorDto, Doctor>();
+        CreateMap<UpdateDoctorDto, Doctor>();
     }
 }

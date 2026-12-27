@@ -1,10 +1,10 @@
 ﻿using AutoMapper;
-using ClinicMangement.Api.DTOs.Clinics;
-using ClinicMangement.Api.Entities;
-using ClinicMangement.Api.Repository.Interfaces;
-using ClinicMangement.Api.Services.Interfaces;
-namespace ClinicMangement.Api.Services.Classes;
-
+using ClinicManagement.Api.DTOs.Clinics;
+using ClinicManagement.Api.Entities;
+using ClinicManagement.Api.Exceptions;
+using ClinicManagement.Api.Repositories.Interfaces;
+using ClinicManagement.Api.Services.Interfaces;
+namespace ClinicManagement.Api.Services.Classes;
 
 public class ClinicServices : IClinicServices
 {
@@ -30,11 +30,8 @@ public class ClinicServices : IClinicServices
     }
     public async Task<ClinicDto> CreateAsync(CreateClinicDto dto, CancellationToken ct = default)
     {
-        // check for name duplication next session
-
-
-
-
+        if (await _clinicRepository.AnyAsync(c => c.Name == dto.Name))
+            throw new ConflictException($"Can not create clinic with duplicated name : {dto.Name}");
 
         var clinic = _mapper.Map<Clinic>(dto);
         await _clinicRepository.AddAsync(clinic, ct);
@@ -45,6 +42,9 @@ public class ClinicServices : IClinicServices
     {
         var clinic = await _clinicRepository.GetByIdAsync(id, ct);
         if (clinic is null) return false;
+        
+        if (await _clinicRepository.AnyAsync(c => c.Name == dto.Name && c.Id != id))
+            throw new ConflictException($"Can not update clinic with duplicated name : {dto.Name}");
 
         _mapper.Map(dto, clinic);
         await _clinicRepository.UpdateAsync(clinic, ct);

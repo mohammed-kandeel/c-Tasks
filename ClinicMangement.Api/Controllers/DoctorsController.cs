@@ -1,7 +1,7 @@
-﻿using ClinicMangement.Api.DTOs.Doctors;
-using ClinicMangement.Api.Services.Interfaces;
+﻿using ClinicManagement.Api.DTOs.Doctors;
+using ClinicManagement.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-namespace ClinicMangement.Api.Controllers;
+namespace ClinicManagement.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]

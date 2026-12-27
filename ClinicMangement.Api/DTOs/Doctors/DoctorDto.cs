@@ -1,4 +1,4 @@
-﻿namespace ClinicMangement.Api.DTOs.Doctors;
+﻿namespace ClinicManagement.Api.DTOs.Doctors;
 
 public class DoctorDto
 {

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace ClinicMangement.Api.Migrations
+namespace ClinicManagement.Api.Migrations
 {
     /// <inheritdoc />
     public partial class ClinicModule : Migration

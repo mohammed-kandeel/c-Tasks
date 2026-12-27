@@ -1,9 +1,9 @@
-﻿using ClinicMangement.Api.Contexts;
-using ClinicMangement.Api.Entities;
+﻿using ClinicManagement.Api.Contexts;
+using ClinicManagement.Api.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-namespace ClinicMangement.Api.DataSeeding;
+namespace ClinicManagement.Api.DataSeeding;
 
 public static class ClinicDataSeeder
 {

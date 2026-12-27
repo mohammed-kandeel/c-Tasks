@@ -1,4 +1,4 @@
-﻿namespace ClinicMangement.Api.Entities.Enum;
+﻿namespace ClinicManagement.Api.Entities.Enum;
 public enum DoctorRank
 {
     Consultant, 

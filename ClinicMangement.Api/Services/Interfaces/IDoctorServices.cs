@@ -1,7 +1,7 @@
-﻿using ClinicMangement.Api.DTOs.Clinics;
-using ClinicMangement.Api.DTOs.Doctors;
+﻿using ClinicManagement.Api.DTOs.Clinics;
+using ClinicManagement.Api.DTOs.Doctors;
 
-namespace ClinicMangement.Api.Services.Interfaces;
+namespace ClinicManagement.Api.Services.Interfaces;
 
 public interface IDoctorServices
 {

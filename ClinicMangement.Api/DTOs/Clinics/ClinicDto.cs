@@ -1,4 +1,4 @@
-﻿namespace ClinicMangement.Api.DTOs.Clinics;
+﻿namespace ClinicManagement.Api.DTOs.Clinics;
 
 //Stand for data transfer object
 //carry data instead of exposing the real entity

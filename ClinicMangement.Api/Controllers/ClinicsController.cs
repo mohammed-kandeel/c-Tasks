@@ -1,7 +1,9 @@
-﻿using ClinicMangement.Api.DTOs.Clinics;
-using ClinicMangement.Api.Services.Interfaces;
+﻿using ClinicManagement.Api.DTOs.Clinics;
+using ClinicManagement.Api.Exceptions;
+using ClinicManagement.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-namespace ClinicMangement.Api.Controllers;
+using Microsoft.AspNetCore.WebUtilities;
+namespace ClinicManagement.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
@@ -42,15 +44,17 @@ public class ClinicsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status201Created)]
     //[ProducesResponseType<ClinicDto>(StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     //[ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult<ClinicDto>> Create(CreateClinicDto dto, CancellationToken ct)
     {
+
         var clinic = await _clinicServices.CreateAsync(dto, ct);
-        // 201 creaded
+        // 201 created
         return CreatedAtAction(nameof(GetById), new { id = clinic.Id }, clinic);
         /*
          ActionName -- > action that can retrieve the created resource
-         RouteValues -- > values requried to execute the action
+         RouteValues -- > values required to execute the action
          Value -- > the created resource return in the response body
          Status Code --> 201 Created
          */
@@ -61,9 +65,11 @@ public class ClinicsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     //[ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> Update(int id, UpdateClinicDto dto, CancellationToken ct)
         => await _clinicServices.UpdateAsync(id, dto, ct) ? NoContent() : NotFound();
+
 
     // PACTH : BaseUrl/api/Clinics/{id}/status
     [HttpPatch("{id:int}/status")]

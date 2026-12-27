@@ -1,7 +1,7 @@
-﻿using ClinicMangement.Api.Contexts;
-using ClinicMangement.Api.DataSeeding;
+﻿using ClinicManagement.Api.Contexts;
+using ClinicManagement.Api.DataSeeding;
 using Microsoft.EntityFrameworkCore;
-namespace ClinicMangement.Api;
+namespace ClinicManagement.Api;
 
 public static class ProgramExtensions
 {

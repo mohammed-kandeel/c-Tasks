@@ -1,9 +1,9 @@
-﻿using ClinicMangement.Api.Entities;
+﻿using ClinicManagement.Api.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-namespace ClinicMangement.Api.Configurations;
+namespace ClinicManagement.Api.Configurations;
 
-public class ClincConfigurations : IEntityTypeConfiguration<Clinic>
+public class ClinicConfigurations : IEntityTypeConfiguration<Clinic>
 {
     public void Configure(EntityTypeBuilder<Clinic> builder)
     {

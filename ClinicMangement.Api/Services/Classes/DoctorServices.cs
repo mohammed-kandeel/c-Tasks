@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
-using ClinicMangement.Api.DTOs.Doctors;
-using ClinicMangement.Api.Entities;
-using ClinicMangement.Api.Repository.Interfaces;
-using ClinicMangement.Api.Services.Interfaces;
-namespace ClinicMangement.Api.Services.Classes;
+using ClinicManagement.Api.DTOs.Doctors;
+using ClinicManagement.Api.Entities;
+using ClinicManagement.Api.Repositories.Interfaces;
+using ClinicManagement.Api.Services.Interfaces;
+namespace ClinicManagement.Api.Services.Classes;
 
 public class DoctorServices : IDoctorServices
 {

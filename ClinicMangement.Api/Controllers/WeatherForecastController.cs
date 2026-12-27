@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-namespace ClinicMangement.Api.Controllers;
+namespace ClinicManagement.Api.Controllers;
 
 [ApiController]
 /*

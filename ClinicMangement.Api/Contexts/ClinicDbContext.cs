@@ -1,7 +1,7 @@
-﻿using ClinicMangement.Api.Entities;
+﻿using ClinicManagement.Api.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
-namespace ClinicMangement.Api.Contexts;
+namespace ClinicManagement.Api.Contexts;
 
 public class ClinicDbContext : DbContext
 {
@@ -17,6 +17,6 @@ public class ClinicDbContext : DbContext
     #region DbSet
     public DbSet<Clinic> Clinics { get; set; }
     public DbSet<Doctor> Doctors { get; set; }
+    public DbSet<Patient> Patients { get; set; }
     #endregion
 }
-

@@ -1,4 +1,4 @@
-﻿namespace ClinicMangement.Api.Entities
+﻿namespace ClinicManagement.Api.Entities
 {
     public abstract class BaseEntity
     {

@@ -1,4 +1,4 @@
-﻿namespace ClinicMangement.Api.DTOs.Clinics;
+﻿namespace ClinicManagement.Api.DTOs.Clinics;
 
 public class UpdateClinicDto
 {

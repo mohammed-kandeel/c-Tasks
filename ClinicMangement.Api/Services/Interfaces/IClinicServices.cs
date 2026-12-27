@@ -1,6 +1,6 @@
-﻿using ClinicMangement.Api.DTOs.Clinics;
+﻿using ClinicManagement.Api.DTOs.Clinics;
 
-namespace ClinicMangement.Api.Services.Interfaces;
+namespace ClinicManagement.Api.Services.Interfaces;
 
 public interface IClinicServices
 {
