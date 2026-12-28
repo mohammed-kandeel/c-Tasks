@@ -32,6 +32,7 @@ public class DoctorsController : ControllerBase
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     public async Task<ActionResult<DoctorDto>> Create(CreateDoctorDto dto, CancellationToken ct)
     {
         var clinic = await _doctorServices.CreateAsync(dto, ct);
@@ -42,6 +43,7 @@ public class DoctorsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Update(int id, UpdateDoctorDto dto, CancellationToken ct)
         => await _doctorServices.UpdateAsync(id, dto, ct) ? NoContent() : NotFound();
 

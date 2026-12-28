@@ -54,6 +54,7 @@ public class Program
         #region Services
         builder.Services.AddScoped<IClinicServices, ClinicServices>();
         builder.Services.AddScoped<IDoctorServices, DoctorServices>();
+        builder.Services.AddScoped<IPatientService, PatientService>();
         #endregion
 
         //builder.Services.AddExceptionHandler<GlobalExceptionHandler>();

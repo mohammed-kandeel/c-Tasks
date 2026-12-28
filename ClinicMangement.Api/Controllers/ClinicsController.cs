@@ -7,6 +7,20 @@ namespace ClinicManagement.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+ /*
+ 1] Tell .NET --> Controller is used for web APIs
+ 2] automatically validates incoming dtos using validation attributes
+ 3] return 400 bad request [model is invalid]
+ 4] require attribute routing [Route] , [HttpGet] ,...
+ 5] allow clients to send files using multipart/form-data
+ */
+
+
+ /*
+ //Define the url for all apis inside this controller
+ // baseurl/api/WeatherForecast
+ //Usually add api/ before controller name
+ */
 [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
 public class ClinicsController : ControllerBase
 {
@@ -88,3 +102,23 @@ public class ClinicsController : ControllerBase
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
         => await _clinicServices.DeleteAsync(id, ct) ? NoContent() : NotFound();
 }
+
+
+#region Return type of api
+/*
+--  IActionResult : 
+--> repredsent an http response
+--> allow the action to return different result types
+--> return View() , Ok() , NotFound() 
+--> Commonly used in MVC 
+--> can also be used in web API
+
+--  ActionResult<T>
+--> allows the endpoint to return an object of type T directly
+--> or an http response Ok() , BadRequest()
+--> Helps swagger to understand the expected response
+--> Commonly used in web apis
+--> Task<ActionResult<ClinicDto>>
+
+*/
+#endregion
